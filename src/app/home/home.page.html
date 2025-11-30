@@ -1,20 +1,32 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-title>
-      Blank
+      📸 App Câmera Híbrida
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  
+  <ion-button expand="full" (click)="takePicture()">
+    Abrir Câmera e Capturar Imagem
+  </ion-button>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-text color="medium">
+    <p class="ion-text-center ion-margin-top">A imagem capturada será exibida abaixo:</p>
+  </ion-text>
+  
+  <ion-card *ngIf="imageSource" class="ion-margin-top">
+    <ion-card-header>
+      <ion-card-title>Imagem Capturada</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <img [src]="imageSource" alt="Imagem Capturada Pelo Dispositivo" style="max-width: 100%; height: auto; display: block;"/>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-text *ngIf="!imageSource">
+    <p class="ion-text-center ion-margin-top">Nenhuma imagem capturada ainda.</p>
+  </ion-text>
+
 </ion-content>
